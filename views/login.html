@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Log in · Web Chat</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="{{assets}}/css/style.css" />
+    <link rel="modulepreload" href="{{assets}}/js/common.js" />
+    <script type="module" src="{{assets}}/js/login.js"></script>
+  </head>
+  <body class="login-page">
+    <main class="card">
+      <h1>Web Chat</h1>
+      <p class="muted">Log in with the account your Admin gave you.</p>
+      <form id="login-form" class="stack" method="post">
+        <label>
+          Username or email
+          <input name="username" autocomplete="username" autocapitalize="none" required autofocus />
+        </label>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="password">
+            <input id="password" name="password" type="password" autocomplete="current-password" required />
+            <button type="button" class="reveal" aria-label="Show password">Show</button>
+          </div>
+        </div>
+        <p class="error" role="alert" hidden></p>
+        <button class="primary">Log in</button>
+      </form>
+    </main>
+  </body>
+</html>

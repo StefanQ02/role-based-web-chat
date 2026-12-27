@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin dashboard · Web Chat</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="{{assets}}/css/style.css" />
+    <link rel="modulepreload" href="{{assets}}/js/common.js" />
+    <link rel="modulepreload" href="{{assets}}/js/session.js" />
+    <link rel="modulepreload" href="{{assets}}/js/thread.js" />
+    <link rel="modulepreload" href="{{assets}}/js/socket.io.js" />
+    <script type="application/json" id="me-data">{{me}}</script>
+    <script type="module" src="{{assets}}/js/admin.js"></script>
+  </head>
+  <body class="app">
+    <header class="topbar">
+      <strong>Admin dashboard</strong>
+      <span id="connection" class="connection" role="status"></span>
+      <span id="me" class="muted"></span>
+      <button id="logout">Log out</button>
+    </header>
+
+    <div class="dashboard">
+      <aside class="sidebar" aria-label="Users">
+        <div class="sidebar-head">
+          <h2>Users <span id="user-count" class="muted"></span></h2>
+          <button id="new-user" class="primary">New user</button>
+        </div>
+        <input id="search" type="search" placeholder="Search users" aria-label="Search users" />
+        <ul id="user-list" class="user-list"></ul>
+        <p id="no-users" class="muted empty" hidden></p>
+      </aside>
+
+      <p id="placeholder" class="placeholder muted">Select a user to open the conversation.</p>
+
+      <section id="thread" class="thread" aria-label="Conversation" hidden>
+        <div class="thread-head">
+          <div class="peer">
+            <strong id="peer-name"></strong>
+            <span id="peer-username" class="muted"></span>
+          </div>
+          <button id="reset-password">Reset password</button>
+          <button id="close-thread">Close</button>
+        </div>
+        {{thread}}
+      </section>
+    </div>
+
+    <dialog id="user-dialog" aria-labelledby="user-title">
+      <form class="stack">
+        <h2 id="user-title">Create a new user</h2>
+        <label>
+          Full name
+          <input name="fullName" maxlength="100" autocomplete="off" required />
+        </label>
+        <label>
+          Username or email
+          <input name="username" minlength="3" maxlength="254" autocomplete="off" autocapitalize="none" required />
+        </label>
+        <div class="field">
+          <label for="new-password">Password (at least 8 characters)</label>
+          <div class="password">
+            <input id="new-password" name="password" type="password" minlength="8" maxlength="72" autocomplete="new-password" required />
+            <button type="button" class="reveal" aria-label="Show password">Show</button>
+          </div>
+        </div>
+        <p class="error" role="alert" hidden></p>
+        <div class="actions">
+          <button type="button" class="cancel">Cancel</button>
+          <button class="primary">Create user</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="password-dialog" aria-labelledby="password-title">
+      <form class="stack">
+        <h2 id="password-title">Reset password</h2>
+        <p class="muted">This logs the user out. Give them the new password yourself.</p>
+        <div class="field">
+          <label for="reset-value">New password (at least 8 characters)</label>
+          <div class="password">
+            <input id="reset-value" name="password" type="password" minlength="8" maxlength="72" autocomplete="new-password" required />
+            <button type="button" class="reveal" aria-label="Show password">Show</button>
+          </div>
+        </div>
+        <p class="error" role="alert" hidden></p>
+        <div class="actions">
+          <button type="button" class="cancel">Cancel</button>
+          <button class="primary">Reset password</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

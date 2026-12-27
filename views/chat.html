@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chat with Admin · Web Chat</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="{{assets}}/css/style.css" />
+    <link rel="modulepreload" href="{{assets}}/js/common.js" />
+    <link rel="modulepreload" href="{{assets}}/js/session.js" />
+    <link rel="modulepreload" href="{{assets}}/js/thread.js" />
+    <link rel="modulepreload" href="{{assets}}/js/socket.io.js" />
+    <script type="application/json" id="me-data">{{me}}</script>
+    <script type="module" src="{{assets}}/js/chat.js"></script>
+  </head>
+  <body class="app">
+    <header class="topbar">
+      <strong>Chat with <span id="admin-name">Admin</span></strong>
+      <span id="connection" class="connection" role="status"></span>
+      <span id="me" class="muted"></span>
+      <button id="logout">Log out</button>
+    </header>
+
+    <main id="thread" class="thread solo" aria-label="Conversation">
+      {{thread}}
+    </main>
+  </body>
+</html>
