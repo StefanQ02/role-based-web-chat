@@ -63,7 +63,7 @@ data/          the SQLite database (created on first run, not in git)
 - The sender comes from the login session, never from the browser.
 - Resetting a User's password logs them out everywhere.
 - Passwords are stored as bcrypt hashes. Ten failed logins from one address in
-  15 minutes block further attempts.
+  5 minutes block further attempts until those 5 minutes are up.
 - Messages are displayed as plain text, so HTML or scripts in them do not run.
 - Session cookies are `HttpOnly` and `SameSite`, and sockets from other websites
   are refused.

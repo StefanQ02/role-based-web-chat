@@ -74,12 +74,12 @@ export function createChatServer({ db, sessionSecret, secure = false }) {
   // ---- Login and logout --------------------------------------------------
 
   const loginLimiter = rateLimit({
-    windowMs: 15 * 60 * 1000,
+    windowMs: 5 * 60 * 1000,
     limit: 10,
     skipSuccessfulRequests: true,
     standardHeaders: true,
     legacyHeaders: false,
-    message: { error: 'Too many failed logins. Try again in 15 minutes.' },
+    message: { error: 'Too many failed logins. Try again in 5 minutes.' },
   });
 
   app.post('/api/login', loginLimiter, async (req, res, next) => {

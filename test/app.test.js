@@ -274,8 +274,12 @@ test('a database from the first version is upgraded without losing anything', ()
   rmSync(dir, { recursive: true });
 });
 
-test('repeated failed logins are blocked', async () => {
-  let status;
-  for (let i = 0; i < 11; i++) ({ status } = await login('admin', 'wrong'));
-  assert.equal(status, 429);
+test('repeated failed logins are blocked for 5 minutes at most', async () => {
+  let response;
+  for (let i = 0; i < 11; i++) {
+    response = await request('/api/login', { body: { username: 'admin', password: 'wrong' } });
+  }
+  assert.equal(response.status, 429);
+  const seconds = Number(response.headers.get('retry-after'));
+  assert.ok(seconds > 0 && seconds <= 300, `retry-after was ${seconds}`);
 });
